@@ -1,0 +1,67 @@
+# CineVerse AI — Render Staging Blueprint (Phase 8)
+# Deploys FastAPI backend + Nginx React frontend + Managed PostgreSQL 16 with HTTPS.
+# Legacy render.yaml (Streamlit) is preserved untouched.
+#
+# NOTE: Do NOT deploy publicly until TMDB_API_KEY is rotated and owner approval is granted.
+
+databases:
+  - name: cineverse-db-staging
+    databaseName: cineverse_ai
+    user: cineverse_app
+    postgresMajorVersion: "16"
+    plan: basic-256mb
+    region: oregon
+
+services:
+  - type: web
+    name: cineverse-api-staging
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    region: oregon
+    plan: starter
+    healthCheckPath: /api/health/ready
+    preDeployCommand: alembic upgrade head
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: UVICORN_WORKERS
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cineverse-db-staging
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "10080"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: TMDB_BASE_URL
+        value: https://api.themoviedb.org/3
+      - key: TMDB_API_KEY
+        sync: false # Set rotated key manually in Render dashboard
+      - key: CORS_ORIGINS
+        sync: false # Set exact staging frontend HTTPS origin, e.g. https://cineverse-web-staging.onrender.com
+
+  - type: web
+    name: cineverse-web-staging
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    region: oregon
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false # Set exact staging API HTTPS URL, e.g. https://cineverse-api-staging.onrender.com

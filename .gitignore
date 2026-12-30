@@ -43,6 +43,7 @@ MANIFEST
 
 # Data
 *.csv
+!movies.csv
 *.xlsx
 *.xls
 data/*.csv
@@ -55,6 +56,10 @@ logs/
 # Cache
 .cache/
 .pytest_cache/
+
+# Local test databases
+*.db
+*.sqlite3
 
 # Environment variables
 .env

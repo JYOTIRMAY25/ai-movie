@@ -4,3 +4,13 @@ scikit-learn
 numpy
 requests
 pillow
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg2-binary
+argon2-cffi
+PyJWT
+pydantic[email]
+python-dotenv
+httpx

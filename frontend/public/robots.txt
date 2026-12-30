@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /explore
+Allow: /bollywood
+Allow: /discover
+Disallow: /profile
+Disallow: /watchlist
+Disallow: /login
+Disallow: /register

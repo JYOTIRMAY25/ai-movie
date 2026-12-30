@@ -1,238 +1,117 @@
-# 🎬 AI-Based Movie Recommendation System
+# CineVerse AI
 
-A content-based movie recommendation engine built with Python, using TF-IDF vectorization and cosine similarity to find movies similar to user preferences.
+**Discover Stories. Find Your Cinema.**
 
-## 🎯 Project Overview
+CineVerse AI is a luxury, full-stack movie discovery and personalized recommendation platform spanning **Bollywood**, **South Indian** (Tamil, Telugu, Malayalam, Kannada), **Regional Indian** (Bengali, Marathi, Punjabi), **Hollywood**, and **International** cinema (Korean, Japanese, French, Spanish, and more).
 
-**Input:** User selects a movie they like
-
-**Process:**
-```
-Movie Selection
-    ↓
-Feature Extraction (Genre + Overview)
-    ↓
-TF-IDF Vectorization
-    ↓
-Cosine Similarity Calculation
-    ↓
-Rank Similar Movies
-    ↓
-Display Top 5 Recommendations
-```
-
-**Output:** List of 5 recommended movies with ratings, genres, and match scores
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.8+
-- pip or conda
-
-### Installation
-
-1. **Clone or navigate to the project:**
-   ```bash
-   cd d:\moive
-   ```
-
-2. **Create a virtual environment (recommended):**
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-### Running the Application
-
-Start the Streamlit web interface:
-```bash
-streamlit run app.py
-```
-
-The app will open in your browser at `http://localhost:8501`
-
-## 📂 Project Structure
-
-```
-moive/
-├── app.py                    # Main Streamlit application
-├── requirements.txt          # Project dependencies
-├── README.md                 # This file
-├── data/                     # Data directory (for CSV files)
-│   └── movies.csv           # (Optional) Movie dataset
-└── src/
-    ├── __init__.py
-    ├── data_processor.py     # Data loading and preprocessing
-    └── recommendation_engine.py  # ML recommendation logic
-```
-
-## 🛠️ Technology Stack
-
-| Component | Technology |
-|-----------|-----------|
-| Language | Python 3.8+ |
-| Web Framework | Streamlit |
-| Data Processing | Pandas |
-| ML/Vectorization | Scikit-learn |
-| Numerical Computing | NumPy |
-| HTTP Requests | Requests |
-| Image Processing | Pillow |
-
-## 📊 How the Recommendation Engine Works
-
-### 1. **Feature Combination**
-The engine combines multiple movie features:
-- Genre tags
-- Plot overview/synopsis
-- (Optional) Cast, keywords, production company
-
-### 2. **Text Vectorization (TF-IDF)**
-- Converts text to numerical vectors
-- **TF (Term Frequency):** How often a word appears in a document
-- **IDF (Inverse Document Frequency):** Importance of a word across all documents
-- Result: Each movie becomes a numerical vector
-
-### 3. **Similarity Calculation**
-- Uses **Cosine Similarity** to compare vectors
-- Range: 0 (no similarity) to 1 (identical)
-- Formula: `cos(θ) = (A · B) / (||A|| × ||B||)`
-
-### 4. **Ranking & Recommendation**
-- Sorts movies by similarity score (descending)
-- Excludes the input movie itself
-- Returns top N recommendations (default: 5)
-
-## 🎮 User Interface Features
-
-### Tab 1: Get Recommendations
-- Select a movie from dropdown
-- Choose number of recommendations (1-10)
-- View:
-  - Original movie details (rating, year, genre)
-  - List of similar movies
-  - Match percentage for each recommendation
-  - Movie synopses (expandable)
-
-### Tab 2: Browse Movies
-- View all movies in database as table
-- Sort by rating, year, or title
-- Database statistics (total count, average rating, etc.)
-
-## 📈 Sample Dataset
-
-The system includes 15 curated movies by default:
-- **Interstellar** (Sci-Fi/Adventure)
-- **Inception** (Sci-Fi/Thriller)
-- **The Martian** (Sci-Fi/Adventure)
-- **Gravity** (Sci-Fi/Thriller)
-- **The Dark Knight** (Action/Crime)
-- ...and 10 more
-
-### Loading Custom Data
-
-To use your own movie dataset:
-
-1. Create a CSV file with columns: `id`, `title`, `genre`, `overview`, `rating`, `year`
-2. Place it in the `data/` folder
-3. Modify `data_processor.py` to load your CSV
-
-```python
-# In load_movies_data()
-df = pd.read_csv('data/your_movies.csv')
-```
-
-## 🧠 Machine Learning Concepts
-
-This project is perfect for learning:
-- ✅ Feature engineering
-- ✅ Text vectorization (TF-IDF)
-- ✅ Similarity metrics (Cosine similarity)
-- ✅ Content-based filtering
-- ✅ Pandas data manipulation
-- ✅ Scikit-learn usage
-
-**No deep learning required!** - Great for beginners.
-
-## 🔧 Customization
-
-### Adjust Recommendation Sensitivity
-
-In `recommendation_engine.py`, modify TF-IDF parameters:
-```python
-tfidf = TfidfVectorizer(
-    max_features=5000,      # More features = more detail
-    min_df=1,               # Minimum document frequency
-    max_df=0.8,            # Maximum document frequency
-)
-```
-
-### Change UI Colors
-
-In `app.py`, update CSS gradients:
-```python
-st.markdown("""
-    <style>
-    .movie-card {
-        background: linear-gradient(135deg, #YOUR_COLOR_1, #YOUR_COLOR_2);
-    }
-    </style>
-""", unsafe_allow_html=True)
-```
-
-## 📝 Example Usage
-
-1. **Run the app:**
-   ```bash
-   streamlit run app.py
-   ```
-
-2. **Select a movie:** "Interstellar"
-
-3. **Click "Get Recommendations"**
-
-4. **See results:**
-   ```
-   1. Inception - 95% Match
-   2. The Martian - 88% Match
-   3. Arrival - 82% Match
-   4. Ad Astra - 79% Match
-   5. Gravity - 76% Match
-   ```
-
-## 🚀 Future Enhancements
-
-- [ ] Add movie posters from TMDB/OMDB API
-- [ ] Collaborative filtering (user-based recommendations)
-- [ ] Hybrid recommendations (content + collaborative)
-- [ ] User preference tracking
-- [ ] Movie ratings aggregation
-- [ ] Advanced filtering by genres/years
-- [ ] Recommendation explanation (why similar?)
-- [ ] Performance optimization for large datasets
-
-## 📚 Learning Resources
-
-- [Scikit-learn TF-IDF Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html)
-- [Cosine Similarity Explanation](https://en.wikipedia.org/wiki/Cosine_similarity)
-- [Streamlit Documentation](https://docs.streamlit.io/)
-- [Content-Based Filtering](https://en.wikipedia.org/wiki/Collaborative_filtering#Content-based_filtering)
-
-## 📄 License
-
-This project is open source and available for educational purposes.
-
-## 💡 Notes
-
-- The sample dataset includes ~15 movies. For production use, integrate with TMDB or OMDB APIs
-- TF-IDF works best with 100+ movies
-- Cosine similarity handles sparse vectors efficiently
-- Streamlit caches the recommendation engine for fast performance
+> *Note: The original Streamlit prototype (`app.py`, `recommender.py`, `Dockerfile`, `render.yaml`) is preserved in the repository alongside the new CineVerse AI platform.*
 
 ---
 
-**Built with ❤️ for learning content-based recommendation systems**
+## Features
+
+- **React + TypeScript Editorial Frontend (`frontend/`):**
+  - Luxury **Obsidian (`#10100F`) + Champagne Gold (`#C9A45C`) + Ivory (`#F5F1E8`)** visual identity with full **Dark & Light theme switching** (`Playfair Display` + `Inter`).
+  - Complete responsive screens: Homepage, Explore Movies (live TMDB filters by industry, language, genre, release year, popularity & rating), Bollywood Cinema Hub, Movie Details, AI Discovery, Search Results, Watchlist, Login, Registration, and User Profile with Visual Taste Analytics.
+  - Resilient `PosterImage` component with shimmer loading and branded fallback artwork.
+  - SEO metadata, Open Graph & Twitter cards, `favicon.svg`, `robots.txt`, `sitemap.xml`, dynamic route titles, and React `ErrorBoundary`.
+- **FastAPI Backend (`backend/`):**
+  - Production-hardened FastAPI server with structured request logging (`X-Request-ID`), security headers, liveness/readiness probes (`/api/health/live`, `/api/health/ready`), graceful error handling, pagination, and rate limiting (`429` + `Retry-After`).
+  - Lean Docker image ([Dockerfile.api](Dockerfile.api)) running as a non-root user.
+- **PostgreSQL 16 + SQLAlchemy 2.0 + Alembic:**
+  - Persistent relational schema (`users`, `watchlists`, `movie_ratings`, `user_preferences`, `revoked_tokens`) with foreign keys, unique constraints, rating range checks (`1–10`), and composite performance indexes (`0002_performance_indexes`).
+- **TMDB Integration (`api_server.py`):**
+  - Live TMDB catalog, search, details, cast portraits, regional cinema classification (strictly separating Bollywood `hi` from South Indian `ta`/`te`/`ml`/`kn` and Regional Indian `bn`/`mr`/`pa`), TTL caching, retry backoff, and a 45s timeout circuit breaker with real local catalog fallback (`movies.csv`).
+- **Hybrid AI Recommendation Engine (`backend/hybrid_engine.py`):**
+  - Weighted content-based hybrid scoring combining **scikit-learn TF-IDF + cosine similarity** (genres, overview, keywords, director, cast, language, industry), user preferences, ratings, watchlist/watched history, Bayesian TMDB quality, and a **10-mood taxonomy** (`Happy`, `Sad`, `Emotional`, `Romantic`, `Motivational`, `Suspenseful`, `Dark`, `Relaxing`, `Nostalgic`, `Mind-bending`).
+  - Natural-language discovery parsing mood, genre, language, industry, release year/era, and `"similar to <title>"` requests.
+  - Automatic watched-movie exclusion and transparent per-card score breakdowns & explanations.
+- **Authentication & Personalization:**
+  - **Argon2id** password hashing (`argon2-cffi`).
+  - **JWT** authentication stored in **`HttpOnly`, `SameSite`, `Secure` (prod) cookies** with **double-submit CSRF protection** (`X-CSRF-Token`) and Bearer header compatibility for API clients.
+  - Server-side logout revocation (`revoked_tokens`) with automatic expired-token cleanup.
+  - Persistent Watchlists (collections, watched status, search, filters), **1–10 Ratings & Written Reviews**, and User Preferences powering personalized recommendations & Visual Taste Profile analytics.
+
+---
+
+## Local Setup
+
+### Prerequisites
+- Python **3.11+**
+- Node.js **20+** & npm
+- Docker Desktop (for local PostgreSQL 16)
+- A TMDB API key ([themoviedb.org](https://www.themoviedb.org/settings/api))
+
+### 1. Environment Configuration
+Copy [.env.example](.env.example) to `.env` in the project root and fill in your secrets (**never commit `.env`**):
+```powershell
+Copy-Item .env.example .env
+# Generate a strong JWT secret:
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+### 2. Start PostgreSQL 16 & Run Migrations
+```powershell
+docker compose up -d postgres
+python -m pip install -r requirements.api.txt
+python -m alembic upgrade head
+```
+
+### 3. Run the FastAPI Backend
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+```
+API health check: `http://127.0.0.1:8000/api/health` (OpenAPI docs at `/docs` in development).
+
+### 4. Run the React Frontend
+```powershell
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+Open `http://127.0.0.1:5173/` (Vite proxies `/api/*` directly to `:8000`).
+
+### Production Build & Lint
+```powershell
+cd frontend
+npm run build
+npm run lint
+```
+
+---
+
+## Deployment & Release Documentation
+- [DEPLOYMENT.md](DEPLOYMENT.md) — Architecture, environment variables, Docker deployment, and rollback runbook.
+- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) — Security checklist, PostgreSQL backup/recovery (`pg_dump` / `pg_restore`), and Go/No-Go gate.
+- [render.staging.yaml](render.staging.yaml) — Staging Blueprint for Render (FastAPI + Nginx + Managed PostgreSQL 16).
+- [.env.production.example](.env.production.example) & [frontend/.env.production.example](frontend/.env.production.example) — Safe environment templates.
+
+---
+
+## Screenshots
+
+> *Screenshots placeholder — add captured images here (Homepage Hero, Bollywood Hub, AI Discovery, Movie Details, Watchlist, Profile Taste Analytics, Dark & Light Themes, Mobile View).*
+
+| Screen | Dark Theme | Light Theme |
+|---|---|---|
+| Homepage Hero | _TBD_ | _TBD_ |
+| AI Discovery | _TBD_ | _TBD_ |
+| Bollywood & Regional Hub | _TBD_ | _TBD_ |
+| Profile & Taste Analytics | _TBD_ | _TBD_ |
+
+---
+
+## Project Structure
+
+```text
+├── backend/              # FastAPI app, SQLAlchemy models, Argon2/JWT/CSRF, rate limit, hybrid engine
+├── alembic/              # PostgreSQL schema & performance index migrations
+├── frontend/             # React 19 + TypeScript + Vite + Tailwind CSS v4 SPA
+├── api_server.py         # TMDB live client, regional taxonomy, TF-IDF core & circuit breaker
+├── movies.csv            # Verified real catalog backup (used only when TMDB times out)
+├── Dockerfile.api        # Non-root production FastAPI Docker image
+├── docker-compose.yml    # Local PostgreSQL 16 container
+├── render.staging.yaml   # Render staging blueprint
+├── DEPLOYMENT.md         # Production deployment & rollback guide
+└── RELEASE_CHECKLIST.md  # Pre-launch security & backup checklist
+```
